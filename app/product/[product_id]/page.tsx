@@ -13,6 +13,7 @@ import StarRating from "@/app/_components/ui/StarRating";
 import Tag from "@/app/_components/ui/Tags";
 import { calculateDiscountPercentage } from "@/app/_lib/utils";
 import CallToAction from "@/app/_components/product/CallToAction";
+import NotFound from "@/app/not-found";
 
 // Product page
 export default function Product() {
@@ -34,7 +35,17 @@ export default function Product() {
       headers: {
         "Content-Type": "application/json",
       },
-    }).then((res) => res.json());
+    })
+      .then((res) => {
+        if (res.status === 400 || res.status === 404) return null;
+        if (!res.ok) {
+          throw new Error(`Failed to fetch product with ID: ${productId}`);
+        }
+        return res.json();
+      })
+      .catch((error) => {
+        throw error;
+      });
   }
   // Use TanStack Query to fetch product details
   const {
@@ -44,6 +55,7 @@ export default function Product() {
   } = useQuery<SingleProductResponse>({
     queryKey: ["product", productId],
     queryFn: () => fetchProductById(productId || ""),
+    enabled: !!productId,
   });
 
   // Handle loading, error, and empty states
@@ -51,7 +63,7 @@ export default function Product() {
 
   if (error) return <p>Error loading product</p>;
 
-  if (!productResponse) return <p>Product not found</p>;
+  if (!productResponse) return <NotFound />;
 
   // Extract the product data from the response
   const product = productResponse.data;
