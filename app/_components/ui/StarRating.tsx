@@ -1,4 +1,12 @@
-// Source: https://lucide.dev/guide/react/advanced/filled-icons - 23.sep
+/**
+ * Source from:
+ * Filled Icons
+ * @publisher: Lucide
+ * @date: No date
+ * accessed: 23 September 2026
+ * link: https://lucide.dev/guide/react/advanced/filled-icons
+ */
+
 import { Star, StarHalf } from "lucide-react";
 
 // StarRating props type definition
