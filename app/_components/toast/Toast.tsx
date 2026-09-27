@@ -19,7 +19,7 @@ export default function Toast({
   }, [onClose, duration]);
 
   return (
-    <div className="flex items-center bg-stone-900 text-stone-50 p-4 rounded font-medium shadow-lg">
+    <div className="flex items-center justify-between bg-stone-900 text-stone-50 p-4 rounded font-medium shadow-lg">
       {message}
       <X className="ml-4 cursor-pointer" onClick={onClose} />
     </div>
