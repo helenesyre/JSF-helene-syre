@@ -30,17 +30,19 @@ export default function ProductCartItem({
         </div>
       </a>
       {/* Product details */}
-      <div className="flex-1">
-        <h3>{product.title}</h3>
-        <p>{product.price.toFixed(2)}kr</p>
+      <div className="flex flex-row flex-wrap justify-between gap-2 w-full">
+        <div className="">
+          <h3>{product.title}</h3>
+          <p>{product.price.toFixed(2)}kr</p>
+        </div>
+        {/* Product quantity controls */}
+        <QuantitySelector
+          quantity={product.quantity}
+          onIncrease={onIncrease}
+          onDecrease={onDecrease}
+          minQuantity={0}
+        />
       </div>
-      {/* Product quantity controls */}
-      <QuantitySelector
-        quantity={product.quantity}
-        onIncrease={onIncrease}
-        onDecrease={onDecrease}
-        minQuantity={0}
-      />
       {/* Remove product button */}
       <button onClick={onRemove}>
         <Trash
