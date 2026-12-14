@@ -20,6 +20,7 @@ export type Cart = {
   clearCart: () => void;
   subtotal: () => number;
   shipping: () => number;
+  discount: () => number;
   tax: number;
   total: () => number;
 };
@@ -113,11 +114,23 @@ export const useCart = create<Cart>()(
         ),
       // Calculate the shipping cost based on the number of products in the cart
       shipping: () => (get().products.length > 0 ? 100 : 0),
+      // Calculate the discount based on the subtotal, total, and shipping
+      discount: () =>
+        get().products.reduce(
+          (sum, product) =>
+            sum +
+            (product.price - (product.discountedPrice ?? product.price)) *
+              product.quantity,
+          0,
+        ),
       // Tax rate applied to the cart subtotal
       tax: 0.25,
       // Calculate the total cost of the cart including subtotal, shipping, and tax
       total: () =>
-        get().subtotal() + get().shipping() + get().subtotal() * get().tax,
+        get().subtotal() -
+        get().discount() +
+        get().shipping() +
+        (get().subtotal() - get().discount()) * get().tax,
       // Clear all products from the cart
       clearCart: () => set({ products: [] }),
     }),

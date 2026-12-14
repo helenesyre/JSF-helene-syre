@@ -33,7 +33,18 @@ export default function ProductCartItem({
       <div className="flex flex-row flex-wrap justify-between gap-2 w-full">
         <div className="">
           <h3>{product.title}</h3>
-          <p>{product.price.toFixed(2)}kr</p>
+          {product.discountedPrice ? (
+            <p className="flex items-center gap-2">
+              <span className="text-red-900 font-bold">
+                {product.discountedPrice.toFixed(2)}kr
+              </span>
+              <span className="line-through text-stone-400 font-bold">
+                {product.price.toFixed(2)}kr
+              </span>{" "}
+            </p>
+          ) : (
+            <p>{product.price.toFixed(2)}kr</p>
+          )}
         </div>
         {/* Product quantity controls */}
         <QuantitySelector

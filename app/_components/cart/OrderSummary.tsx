@@ -21,11 +21,17 @@ export default function OrderSummary() {
     () => useCart.getState().tax,
     () => 0,
   );
+  const discount = useSyncExternalStore(
+    useCart.subscribe,
+    () => useCart.getState().discount(),
+    () => 0,
+  );
   const total = useSyncExternalStore(
     useCart.subscribe,
     () => useCart.getState().total(),
     () => 0,
   );
+
   return (
     <section>
       <h2 className="mb-4">Order Summary</h2>
@@ -35,13 +41,17 @@ export default function OrderSummary() {
           <p className="text-right font-bold">{subtotal.toFixed(2)}kr</p>
         </div>
         <div className="flex justify-between">
+          <p>Discount</p>
+          <p className="text-right font-bold">- {discount.toFixed(2)}kr</p>
+        </div>
+        <div className="flex justify-between">
           <p>Shipping</p>
           <p className="text-right font-bold">{shipping.toFixed(2)}kr</p>
         </div>
         <div className="flex justify-between">
           <p>Tax</p>
           <p className="text-right font-bold">
-            {(subtotal * tax).toFixed(2)}kr
+            {((subtotal - discount) * tax).toFixed(2)}kr
           </p>
         </div>
       </div>
