@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import ProductGrid from "./ProductGrid";
 import Pagination from "../Pagination";
 import { ProductResponse } from "@/app/_lib/types";
@@ -9,11 +9,13 @@ import ProductGridSkeleton from "../skeleton/ProductGridSkeleton";
 // Product section grid component
 export default function ProductSectionGrid({
   userQuery,
+  productPage,
+  setProductPage,
 }: {
   userQuery: string;
+  productPage: number;
+  setProductPage: React.Dispatch<React.SetStateAction<number>>;
 }) {
-  // State to track the current product page
-  const [productPage, setProductPage] = useState(1);
   // Number of products to display per page
   const productsPerPage = 8;
 
