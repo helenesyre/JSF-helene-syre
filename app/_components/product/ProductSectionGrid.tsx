@@ -63,7 +63,7 @@ export default function ProductSectionGrid({
 
   if (searchData?.data && userQuery.length > 0)
     return (
-      <div className="flex flex-col gap-14 items-center">
+      <div className="flex flex-col gap-14 items-center w-full">
         <ProductGrid
           products={searchData.data.filter((product) =>
             product.title.toLowerCase().includes(userQuery.toLowerCase()),
@@ -73,7 +73,7 @@ export default function ProductSectionGrid({
     );
 
   return (
-    <div className="flex flex-col gap-14 items-center">
+    <div className="flex flex-col gap-14 items-center w-full">
       {/* Render the product grid if product data is available */}
       {productData.data ? (
         <ProductGrid
